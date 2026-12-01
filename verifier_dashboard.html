@@ -202,11 +202,13 @@
     <section id="login-view" class="card login-card">
       <h2>Verifier Sign In</h2>
       <p style="color: var(--muted); margin-top: 0;">Use the verifier credentials provided by the admin.</p>
-      <label for="email">Email</label>
-      <input id="email" type="email" placeholder="verifier@example.com" autocomplete="email" />
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
-      <button id="login-btn" class="btn-primary">Sign In</button>
+      <form id="login-form" autocomplete="on">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="verifier@email.com" placeholder="verifier@email.com" autocomplete="username email" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" value="12345678" placeholder="••••••••" autocomplete="current-password" required />
+        <button id="login-btn" type="submit" class="btn-primary">Sign In</button>
+      </form>
       <p id="login-error" style="color: var(--danger); margin-top: 0.75rem;"></p>
     </section>
 
@@ -234,10 +236,11 @@
   <script>
     const SUPABASE_URL = 'https://elhdnfmzgqwlxeoqefuf.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_Zddx_U6bg7FBhW_05Nc-vA_b2DNe5hF';
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON) || null;
 
     const loginView = document.getElementById('login-view');
     const dashboardView = document.getElementById('dashboard-view');
+    const loginForm = document.getElementById('login-form');
     const loginBtn = document.getElementById('login-btn');
     const logoutBtn = document.getElementById('logout-btn');
     const loginError = document.getElementById('login-error');
@@ -245,6 +248,10 @@
     const requestsContainer = document.getElementById('requests-container');
     const statusFilter = document.getElementById('status-filter');
     const toast = document.getElementById('toast');
+
+    if (!supabaseClient) {
+      loginError.textContent = 'Failed to load Supabase client. Please check your internet connection and reload.';
+    }
 
     const showToast = (message, ok = true) => {
       toast.textContent = message;
@@ -270,7 +277,7 @@
       String(status || '').trim().toUpperCase().replace(/\s+/g, '_');
 
     const checkVerifierAccess = async (userId) => {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseClient
         .from('users')
         .select('role')
         .eq('id', userId)
@@ -283,7 +290,7 @@
     const fetchRequests = async () => {
       requestsContainer.innerHTML = '<div class="card">Loading requests…</div>';
       const status = statusFilter.value;
-      let query = supabase.from('verification_requests').select('*').order('submitted_at', { ascending: false });
+      let query = supabaseClient.from('verification_requests').select('*').order('submitted_at', { ascending: false });
       if (status !== 'All') {
         const upperKey = normalizeStatusKey(status);
         query = query.in('status', [status, upperKey]);
@@ -338,7 +345,7 @@
 
     window.approveRequest = async (requestId) => {
       const notes = document.getElementById(`notes-${requestId}`)?.value || '';
-      const { error } = await supabase.rpc('approve_verification_request', {
+      const { error } = await supabaseClient.rpc('approve_verification_request', {
         request_id: requestId,
         verifier_notes: notes.trim() || null,
       });
@@ -357,8 +364,8 @@
         showToast('Please provide a rejection reason.', false);
         return;
       }
-      const { data: userData } = await supabase.auth.getUser();
-      const { error } = await supabase
+      const { data: userData } = await supabaseClient.auth.getUser();
+      const { error } = await supabaseClient
         .from('verification_requests')
         .update({
           status: 'Rejected',
@@ -378,30 +385,40 @@
       fetchRequests();
     };
 
-    loginBtn.addEventListener('click', async () => {
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        loginError.textContent = 'Supabase client is unavailable. Please reload the page.';
+        return;
+      }
       loginError.textContent = '';
       loginBtn.disabled = true;
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value.trim();
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
+      try {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          loginError.textContent = error.message;
+          return;
+        }
+        const hasAccess = await checkVerifierAccess(data.user.id);
+        if (!hasAccess) {
+          await supabaseClient.auth.signOut();
+          loginError.textContent = 'Access denied: this account does not have Verifier permissions.';
+          return;
+        }
+        toggleViews(true, data.user.email);
+        fetchRequests();
+      } catch (err) {
+        loginError.textContent = err?.message || 'Unable to sign in. Please try again.';
+      } finally {
         loginBtn.disabled = false;
-        loginError.textContent = error.message;
-        return;
       }
-      const hasAccess = await checkVerifierAccess(data.user.id);
-      loginBtn.disabled = false;
-      if (!hasAccess) {
-        await supabase.auth.signOut();
-        loginError.textContent = 'Access denied: this account does not have Verifier permissions.';
-        return;
-      }
-      toggleViews(true, data.user.email);
-      fetchRequests();
     });
 
     logoutBtn.addEventListener('click', async () => {
-      await supabase.auth.signOut();
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
       toggleViews(false);
       requestsContainer.innerHTML = '';
     });
@@ -409,11 +426,12 @@
     statusFilter.addEventListener('change', fetchRequests);
 
     (async () => {
-      const { data } = await supabase.auth.getSession();
+      if (!supabaseClient) return;
+      const { data } = await supabaseClient.auth.getSession();
       if (data.session) {
         const hasAccess = await checkVerifierAccess(data.session.user.id);
         if (!hasAccess) {
-          await supabase.auth.signOut();
+          await supabaseClient.auth.signOut();
           loginError.textContent = 'Access denied: this account does not have Verifier permissions.';
           toggleViews(false);
           return;

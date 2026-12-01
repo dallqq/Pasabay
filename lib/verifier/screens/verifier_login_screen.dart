@@ -11,8 +11,8 @@ class VerifierLoginScreen extends StatefulWidget {
 
 class _VerifierLoginScreenState extends State<VerifierLoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _emailController = TextEditingController(text: 'verifier@email.com');
+  final _passwordController = TextEditingController(text: '12345678');
   final _authService = AuthService();
   bool _isLoading = false;
   bool _obscurePassword = true;
@@ -173,9 +173,10 @@ class _VerifierLoginScreenState extends State<VerifierLoginScreen> {
                       ),
                       child: Padding(
                         padding: EdgeInsets.all(screenWidth > 600 ? 48 : 32),
-                        child: Form(
-                          key: _formKey,
-                          child: Column(
+                        child: AutofillGroup(
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -242,6 +243,7 @@ class _VerifierLoginScreenState extends State<VerifierLoginScreen> {
                               TextFormField(
                                 controller: _emailController,
                                 keyboardType: TextInputType.emailAddress,
+                                autofillHints: const [AutofillHints.email],
                                 decoration: InputDecoration(
                                   labelText: 'Email',
                                   prefixIcon: const Icon(Icons.email_outlined),
@@ -267,6 +269,7 @@ class _VerifierLoginScreenState extends State<VerifierLoginScreen> {
                               TextFormField(
                                 controller: _passwordController,
                                 obscureText: _obscurePassword,
+                                autofillHints: const [AutofillHints.password],
                                 decoration: InputDecoration(
                                   labelText: 'Password',
                                   prefixIcon: const Icon(Icons.lock_outlined),
@@ -376,6 +379,7 @@ class _VerifierLoginScreenState extends State<VerifierLoginScreen> {
                               ),
                             ],
                           ),
+                        ),
                         ),
                       ),
                     ),
