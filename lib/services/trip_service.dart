@@ -274,7 +274,7 @@ class TripService {
           .from('trips')
           .select()
           .inFilter('trip_status', ['Upcoming', 'In Progress'])
-          .lt('current_requests', 'available_capacity');
+          .gt('available_capacity', 0);
 
       if (departureLocation != null && departureLocation.isNotEmpty) {
         query = query.ilike('departure_location', '%$departureLocation%');

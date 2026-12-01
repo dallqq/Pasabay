@@ -70,7 +70,7 @@ enum VerificationStatus {
   }
 
   static VerificationStatus fromString(String status) {
-    switch (status.toUpperCase()) {
+    switch (status.trim().toUpperCase().replaceAll(' ', '_')) {
       case 'PENDING':
         return VerificationStatus.PENDING;
       case 'UNDER_REVIEW':

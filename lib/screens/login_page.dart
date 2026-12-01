@@ -82,15 +82,15 @@ class _LoginPageState extends State<LoginPage> {
           return;
         }
 
-        final userRole = userData['role'];
+        final userRole = userData['role']?.toString().trim().toUpperCase();
 
-        if (userRole == null) {
+        if (userRole == null || userRole.isEmpty) {
           // Navigate to role selection
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => const RoleSelectionPage()),
           );
-        } else if (userRole == 'Traveler') {
+        } else if (userRole == 'TRAVELER') {
           // Check if traveler is identity verified
           final isVerified = await _supabaseService.isUserVerified();
 

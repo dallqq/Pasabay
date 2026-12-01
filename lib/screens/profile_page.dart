@@ -83,7 +83,7 @@ class _ProfilePageState extends State<ProfilePage>
       });
 
       // Fetch traveler statistics if user is a traveler
-      if (userRole == 'Traveler') {
+      if (userRole.toUpperCase() == 'TRAVELER') {
         _fetchTravelerStatistics();
       }
     }

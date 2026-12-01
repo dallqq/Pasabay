@@ -414,6 +414,10 @@ class SupabaseService {
         'traveler_id': userId, // Changed from user_id
         'traveler_name': travelerName, // Added
         'traveler_email': userEmail, // Added
+        'documents': {
+          'government_id': govIdUrl,
+          'selfie': selfieUrl,
+        },
         'gov_id_url': govIdUrl,
         'selfie_url': selfieUrl,
         'gov_id_filename': govIdFileName,

@@ -52,7 +52,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
         return;
       }
 
-      final userRole = userData['role'];
+      final userRole = userData['role']?.toString().trim().toUpperCase();
       final isEmailVerified = userData['email_verified'] ?? false;
 
       // If email not verified, logout and show landing page
@@ -66,7 +66,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
       }
 
       // Route based on role
-      if (userRole == 'Traveler') {
+      if (userRole == 'TRAVELER') {
         // Check if traveler is identity verified
         final isVerified = await _supabaseService.isUserVerified();
 
@@ -74,9 +74,13 @@ class _AuthWrapperState extends State<AuthWrapper> {
           // Check verification status to prevent re-submission
           final verificationStatus = await _supabaseService
               .getVerificationStatus();
-          final status = verificationStatus?['status'];
+          final status = verificationStatus?['status']
+              ?.toString()
+              .trim()
+              .toUpperCase()
+              .replaceAll(' ', '_');
 
-          if (status == 'Pending' || status == 'Under Review') {
+          if (status == 'PENDING' || status == 'UNDER_REVIEW') {
             // Already submitted, go to home (will show in-progress message)
             await FCMService.initialize();
             setState(() {
@@ -98,7 +102,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
             _isLoading = false;
           });
         }
-      } else if (userRole == 'Requester') {
+      } else if (userRole == 'REQUESTER') {
         // Requester doesn't need verification
         await FCMService.initialize();
         setState(() {

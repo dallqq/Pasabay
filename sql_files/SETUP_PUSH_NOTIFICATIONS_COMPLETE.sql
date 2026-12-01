@@ -35,10 +35,10 @@ BEGIN
   IF v_fcm_token IS NOT NULL THEN
     -- Call Edge Function
     PERFORM net.http_post(
-      url := 'https://czodfzjqkvpicbnhtqhv.supabase.co/functions/v1/send-push-notification',
+      url := 'https://elhdnfmzgqwlxeoqefuf.supabase.co/functions/v1/send-push-notification',
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
-        'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6b2Rmempxa3ZwaWNibmh0cWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA3MDA2MDAsImV4cCI6MjA3NjI3NjYwMH0.jmegrTiS_SssfQrAqc66xGLn3LIz12tMdHeIu3WYYfQ'
+        'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsaGRuZm16Z3F3bHhlb3FlZnVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTYwODksImV4cCI6MjExMTY5MjA4OX0.4ALZpZ86wqx_gsHJVCLr6a3wvnmfmRv3Nw5XT1su_-c'
       ),
       body := jsonb_build_object(
         'fcmToken', v_fcm_token,

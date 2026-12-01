@@ -35,7 +35,11 @@ class _IdentityVerificationScreenState
       _verificationStatus = result != null ? result['status'] as String? : null;
       _isLoading = false;
     });
-    if (_verificationStatus == 'Approved') {
+    final normalizedStatus = _verificationStatus
+        ?.trim()
+        .toUpperCase()
+        .replaceAll(' ', '_');
+    if (normalizedStatus == 'APPROVED') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showDialog(
           context: context,
@@ -68,7 +72,11 @@ class _IdentityVerificationScreenState
             return const Center(child: CircularProgressIndicator());
           }
 
-          if (_verificationStatus == 'Approved') {
+          final normalizedStatus = _verificationStatus
+        ?.trim()
+        .toUpperCase()
+        .replaceAll(' ', '_');
+    if (normalizedStatus == 'APPROVED') {
             // Show confirmation screen
             return ResponsiveWrapper(
               child: SafeArea(
@@ -110,8 +118,8 @@ class _IdentityVerificationScreenState
             );
           }
 
-          if (_verificationStatus == 'Pending' ||
-              _verificationStatus == 'Under Review') {
+          if (normalizedStatus == 'PENDING' ||
+              normalizedStatus == 'UNDER_REVIEW') {
             // Show Pending/In Progress screen
             return ResponsiveWrapper(
               child: SafeArea(
