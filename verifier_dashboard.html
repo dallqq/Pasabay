@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <title>Pasabay – Verifier Portal</title>
@@ -16,60 +17,172 @@
       --muted: #6b7280;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
     header {
       background: var(--card);
       padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem 2rem; }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem 2rem;
+    }
+
     .card {
       background: var(--card);
       border-radius: 14px;
       padding: 1.5rem;
-      box-shadow: 0 8px 30px rgba(15,23,42,.06);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, .06);
       margin-bottom: 1.5rem;
     }
-    .login-card { max-width: 420px; margin: 4rem auto; }
-    label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
-    input, textarea, select {
-      width: 100%; border: 1px solid #d1d5db; border-radius: 10px;
-      padding: 0.75rem 0.9rem; font-size: 1rem; margin-bottom: 1rem; background: #fff;
+
+    .login-card {
+      max-width: 420px;
+      margin: 4rem auto;
     }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+
     button {
-      border: none; border-radius: 10px; padding: 0.85rem 1.4rem;
-      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: transform .15s ease, opacity .15s ease;
     }
-    button:hover { transform: translateY(-1px); opacity: .95; }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .request-header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .badge { border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.85rem; font-weight: 600; }
-    .badge.pending { background: #fff5d1; color: #996c00; }
-    .badge.approved { background: #d7f9ef; color: #0f7b56; }
-    .badge.rejected { background: #ffe2e2; color: #a01212; }
-    .docs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
-    .docs a {
-      background: #e5efff; color: #1140c8; padding: 0.5rem 0.85rem;
-      border-radius: 8px; font-weight: 500; text-decoration: none;
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: .95;
     }
-    textarea { min-height: 80px; resize: vertical; }
-    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .hidden { display: none !important; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .request-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge.pending {
+      background: #fff5d1;
+      color: #996c00;
+    }
+
+    .badge.approved {
+      background: #d7f9ef;
+      color: #0f7b56;
+    }
+
+    .badge.rejected {
+      background: #ffe2e2;
+      color: #a01212;
+    }
+
+    .docs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .docs a {
+      background: #e5efff;
+      color: #1140c8;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .toast {
-      position: fixed; bottom: 24px; right: 24px; background: var(--card);
-      border-left: 4px solid var(--primary); padding: 0.95rem 1.4rem;
-      border-radius: 12px; box-shadow: 0 12px 30px rgba(15,23,42,.15);
-      display: flex; align-items: center; gap: 0.7rem; font-weight: 600;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card);
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.4rem;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .15);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
     }
   </style>
 </head>
+
 <body>
   <header>
     <h1>Pasabay – Verifier Portal</h1>
@@ -112,8 +225,8 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const SUPABASE_URL = 'https://czodfzjqkvpicbnhtqhv.supabase.co';
-    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6b2Rmempxa3ZwaWNibmh0cWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA3MDA2MDAsImV4cCI6MjA3NjI3NjYwMH0.jmegrTiS_SssfQrAqc66xGLn3LIz12tMdHeIu3WYYfQ';
+    const SUPABASE_URL = 'https://elhdnfmzgqwlxeoqefuf.supabase.co';
+    const SUPABASE_ANON = 'sb_publishable_Zddx_U6bg7FBhW_05Nc-vA_b2DNe5hF';
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
     const loginView = document.getElementById('login-view');
@@ -261,4 +374,5 @@
     })();
   </script>
 </body>
+
 </html>

@@ -47,8 +47,8 @@ WHERE
 
 -- Check replica identity settings
 SELECT 
-    schemaname,
-    tablename,
+    n.nspname AS schemaname,
+    c.relname AS tablename,
     CASE 
         WHEN relreplident = 'f' THEN 'FULL'
         WHEN relreplident = 'd' THEN 'DEFAULT'

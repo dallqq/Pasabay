@@ -68,3 +68,6 @@ lib/config/api_keys.dart
 
 node_modules
 lib/utils/constants.dart
+
+#Supabase Backup
+supabase/backups/
